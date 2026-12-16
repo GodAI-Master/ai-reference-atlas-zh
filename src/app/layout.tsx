@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
+import Script from "next/script";
+import PvuvClickTracker from "@/components/analytics/PvuvClickTracker";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
 import "./costume-gallery.css";
@@ -73,6 +75,19 @@ export default function RootLayout({
           </aside>
           <div className="appmain">{children}</div>
         </div>
+        <Script id="pvuv-queue" strategy="beforeInteractive">
+          {"window.pvuv=window.pvuv||function(){window.pvuv.q=window.pvuv.q||[];window.pvuv.q.push(arguments);};"}
+        </Script>
+        <Script
+          id="pvuv-tracker"
+          src="https://www.pvuv.ai/f.js"
+          strategy="afterInteractive"
+          data-site="zxyEA855"
+          data-api="https://in.pvuv.ai"
+          data-downloads="off"
+          data-exit-intent="off"
+        />
+        <PvuvClickTracker />
         <Analytics />
         <SpeedInsights />
       </body>
