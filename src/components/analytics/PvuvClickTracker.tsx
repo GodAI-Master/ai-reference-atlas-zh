@@ -4,7 +4,7 @@ import { useEffect } from "react";
 
 declare global {
   interface Window {
-    pvuv?: (eventName: string, properties?: Record<string, string>) => void;
+    pvuv?: (action: "event", eventName: string, properties?: Record<string, string>) => void;
   }
 }
 
@@ -35,7 +35,7 @@ export default function PvuvClickTracker() {
       const tag = control.tagName.toLowerCase();
       const kind = tag === "a" ? "link" : tag === "button" || control.getAttribute("role") === "button" ? "button" : "input";
 
-      window.pvuv?.("ui_click", { area, control: kind });
+      window.pvuv?.("event", "ui_click", { area, control: kind });
     };
 
     document.addEventListener("click", trackClick, true);
